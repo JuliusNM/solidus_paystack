@@ -2,15 +2,16 @@
 # See http://docs.solidus.io/Spree/AppConfiguration.html for details
 
 # Solidus version defaults for preferences that are not overridden
-Spree.load_defaults '3.2.0.alpha'
+Spree.load_defaults '4.0'
 
 Spree.config do |config|
   # Core:
   # Default currency for new sites
   config.currency = "USD"
 
-  # from address for transactional emails
-  config.mails_from = "store@example.com"
+  # from address for transactional emails (removed in Solidus 4.x)
+  # Use ActionMailer configuration instead:
+  # config.action_mailer.default_options = { from: 'store@example.com' }
 
   # Uncomment to stop tracking inventory levels in the application
   # config.track_inventory_levels = false
@@ -49,7 +50,11 @@ Spree.config do |config|
   # Gateway credentials can be configured statically here and referenced from
   # the admin. They can also be fully configured from the admin.
   #
-  config.static_model_preferences.add(
+  # Note: Moved to to_prepare block to ensure PaymentMethod is loaded
+end
+
+Rails.application.config.to_prepare do
+  Spree::Config.static_model_preferences.add(
     SolidusPaystack::PaymentMethod,
     'paystack_env_credentials',
     public_api_key: ENV['PAYSTACK_PUBLIC_KEY'],

@@ -2,7 +2,7 @@
 
 module Spree
   module Paystack
-    class CallbackController < Spree::StoreController
+    class CallbackController < Spree::BaseController
       protect_from_forgery except: [:confirm]
 
       def confirm

@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
   spec.metadata['source_code_uri'] = 'https://github.com/solidusio-contrib/solidus_paystack'
   spec.metadata['changelog_uri'] = 'https://github.com/solidusio-contrib/solidus_paystack/blob/master/CHANGELOG.md'
 
-  spec.required_ruby_version = Gem::Requirement.new('~> 2.5')
+  spec.required_ruby_version = Gem::Requirement.new('>= 3.0')
 
   # Specify which files should be added to the gem when it is released.
   # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
@@ -29,9 +29,10 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency 'active_model_serializers', '~> 0.10'
-  spec.add_dependency 'httparty', '~> 0.18.1'
-  spec.add_dependency 'solidus_core', ['>= 2.0.0', '< 4']
-  spec.add_dependency 'solidus_support', '~> 0.5'
+  spec.add_dependency 'httparty', '~> 0.18'
+  spec.add_dependency 'solidus_core', '>= 2.0.0'
+  spec.add_dependency 'solidus_support', '~> 0.11'
 
   spec.add_development_dependency 'solidus_dev_support', '~> 2.5'
+  spec.add_development_dependency 'rails-controller-testing'
 end
