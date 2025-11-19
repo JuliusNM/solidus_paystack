@@ -1,0 +1,22 @@
+<%# Paystack Payment Method Partial %>
+<div 
+  data-controller="paystack-payment"
+  data-paystack-payment-public-key-value="<%= payment_method.preferred_public_api_key %>"
+  data-paystack-payment-email-value="<%= @order.email %>"
+  data-paystack-payment-amount-value="<%= (@order.total * 100).to_i %>"
+  data-paystack-payment-currency-value="<%= payment_method.preferred_currency || 'NGN' %>"
+  data-paystack-payment-order-number-value="<%= @order.number %>"
+  data-paystack-payment-payment-method-id-value="<%= payment_method.id %>">
+  
+  <div class="paystack-payment-info">
+    <p class="text-sm text-gray-600 mb-2">
+      <svg class="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+      </svg>
+      You will be redirected to Paystack to complete your payment securely.
+    </p>
+    <p class="text-xs text-gray-500">
+      Paystack accepts cards, bank transfers, and mobile money.
+    </p>
+  </div>
+</div>
