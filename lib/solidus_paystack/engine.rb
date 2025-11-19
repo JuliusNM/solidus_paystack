@@ -17,11 +17,15 @@ module SolidusPaystack
     end
 
     initializer "register_solidus_paystack_payment_method", after: "spree.register.payment_methods" do |app|
-      app.config.spree.payment_methods << SolidusPaystack::PaymentMethod
+      app.config.to_prepare do
+        app.config.spree.payment_methods << SolidusPaystack::PaymentMethod
+      end
     end
 
-    initializer "register_solidus_paystack_configuration", before: :load_config_initializers do |_app|
-      SolidusPaystack::Config = SolidusPaystack::Configuration.new
+    initializer "register_solidus_paystack_configuration", before: :load_config_initializers do |app|
+      app.config.to_prepare do
+        SolidusPaystack::Config = SolidusPaystack::Configuration.new
+      end
     end
 
   end
